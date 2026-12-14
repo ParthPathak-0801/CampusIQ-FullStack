@@ -1,0 +1,15 @@
+[build]
+  command = "unzip -oq CampusIQ-Source.zip -d app && cd app && npm ci --prefix backend && npm ci --prefix frontend && npm run build --prefix frontend && node backend/build-key.mjs && ./frontend/node_modules/.bin/esbuild backend/functions/api.mjs --platform=node --bundle --format=cjs --outfile=functions/api.js"
+  publish = "app/frontend/dist"
+  functions = "app/functions"
+[build.environment]
+  NODE_VERSION = "24"
+[functions]
+  node_bundler = "esbuild"
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+
+
+
